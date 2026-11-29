@@ -18,16 +18,16 @@ number_of_satellite=10
 def create_satellites():
     global start_time
     for count in range(0, number_of_satellite):
-        satellite=Actor("Satellite")
+        satellite=Actor("satellite")
         satellite.pos=random.randint(40,WIDTH-40),random.randint(40,HEIGHT-40)
-        satellite.append(satellite)
+        satellites.append(satellite)
     start_time=time()
 
         
 
 def draw():
     global total_time
-    screen.blit("Background",(0,0))
+    screen.blit("background",(0,0))
     number=1
     for satellite in satellites:
         screen.draw.text(str(number),(satellite.pos[0],satellite.pos[1]+50))
@@ -43,8 +43,22 @@ def draw():
 
 def update():
     pass
+    
 
 def on_mouse_down(pos):
+    global next_satellite
+    global lines
+    if next_satellite < number_of_satellite:
+        if satellites[next_satellite].collidepoint(pos):
+            if next_satellite:
+                lines.append((satellites[next_satellite-1].pos,satellites[next_satellite].pos))
+            next_satellite += 1
+        else:
+            lines=[]
+            next_satellite=0
+            print("Wrong Satellite! Try Again.")
+
+create_satellites()
 
 
 
