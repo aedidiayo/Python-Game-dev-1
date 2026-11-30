@@ -1,0 +1,30 @@
+#creating a set
+set_1={'c','a','b','c','a'}
+print(set_1,'\n')
+
+#Sets automatically discard duplicate values,
+my_set={1,2,3,3,4}
+print(my_set,'\n')
+
+#converting a list to a set
+sample_list=[1,1,2,2,3,3]
+
+sample_set=set(sample_list)
+print(sample_set,'\n')
+
+#sets are not indexable
+
+#check if an element exists in the set
+if 4 in sample_set:
+    print("yes")
+else:
+    print("no")
+
+#adding an element to the set. it sorts the items in increasing orders
+myset=set([4,7,6,5])
+myset.add(3)
+myset.add(3)
+myset.add(2)
+myset.add(1)
+
+print(myset)
