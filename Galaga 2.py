@@ -15,4 +15,18 @@ bullets=[]
 enemies=[]
 
 for x in range(10):
-    enemies 
+    enemies.append(Actor('bug'))
+    enemies[-1].x=100+70*x
+    enemies[-1].y=-30
+
+score=0
+direction=1
+
+def displayScore():
+screen.draw.text(str(score),(50,30),fontsize=50,color="red")
+
+def on_key_down(key):
+    pass
+
+
+pgzrun.go()
