@@ -10,7 +10,7 @@ BLUE=(10,12,24)
 ship=Actor('ship')
 bug=Actor('bug')
 
-ship.pos=(W//2,H-50)
+ship.pos=(W//2,H-150)
 bullets=[]
 enemies=[]
 
@@ -41,13 +41,13 @@ def update():
             ship.x=0
     elif keyboard.right:
         ship.x+=5
-        if ship.x<=W:
+        if ship.x<=W:   
             ship.x=W
 
     #to fire bullets
     for bullet in bullets:
         if bullet.y<=0:
-            bullets.remove(bullets)
+            bullets.remove(bullet)
         else:
             bullet.y-=10
     #check the position of the last enemy
@@ -74,8 +74,8 @@ def draw():
     for enemy in enemies:
         enemy.draw()
 
-        ship.draw()
-        displayScore()
+    ship.draw()
+    displayScore()
 
 
 
